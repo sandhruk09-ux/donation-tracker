@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donation Quest - Online Donation Tracker</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hud">
+        <div class="hud-left">
+          <h1 class="logo">Donation Quest</h1>
+          <p class="subtitle">
+            Track every donation mission like a game, with separate stats for each quest.
+          </p>
+        </div>
+        <div class="hud-right">
+          <div class="stat-panel">
+            <div class="stat-label">Active missions</div>
+            <div class="stat-value" id="activeCampaignCount">0</div>
+          </div>
+          <div class="stat-panel">
+            <div class="stat-label">Manage mode</div>
+            <div class="stat-value" id="manageModeLabel">Off</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <section class="board" aria-labelledby="boardTitle">
+          <div class="board-header">
+            <h2 class="board-title" id="boardTitle">Donation missions</h2>
+            <div class="filters" aria-label="Mission filters">
+              <button
+                type="button"
+                id="filterAll"
+                class="filter-btn active"
+                aria-pressed="true"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                id="filterActive"
+                class="filter-btn"
+                aria-pressed="false"
+              >
+                Active
+              </button>
+              <button
+                type="button"
+                id="filterCompleted"
+                class="filter-btn"
+                aria-pressed="false"
+              >
+                Completed
+              </button>
+            </div>
+          </div>
+
+          <p id="emptyState" class="quest-status-text">
+            No missions yet. Create your first donation mission from the control panel.
+          </p>
+
+          <div id="campaignList" class="campaign-list" aria-live="polite"></div>
+        </section>
+
+        <aside class="control-panel" aria-label="Mission control panel">
+          <h2 class="panel-title">Mission control</h2>
+          <form id="campaignForm" class="donation-form" autocomplete="off">
+            <input type="hidden" id="campaignId" />
+            <div class="field">
+              <label class="field-label" for="campaignTitle">Mission title (donation name)</label>
+              <input
+                id="campaignTitle"
+                type="text"
+                placeholder="e.g. Help for School Fees"
+                required
+              />
+            </div>
+            <div class="field">
+              <label class="field-label" for="campaignRecipient">
+                Recipient (who we are donating to)
+              </label>
+              <input
+                id="campaignRecipient"
+                type="text"
+                placeholder="e.g. Local School"
+                required
+              />
+            </div>
+            <div class="field">
+              <label class="field-label" for="campaignRecipientDetails">
+                Recipient details (optional – address / contact)
+              </label>
+              <textarea
+                id="campaignRecipientDetails"
+                rows="2"
+                placeholder="e.g. Address, phone, email, extra info"
+              ></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="campaignRequiredAmount">
+                Required amount for this mission
+              </label>
+              <input
+                id="campaignRequiredAmount"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="e.g. 5000"
+                required
+              />
+            </div>
+            <button type="submit" class="primary-btn" id="saveCampaignButton">
+              Create mission
+            </button>
+          </form>
+
+          <button type="button" class="primary-btn" id="toggleManageButton">
+            Toggle manage mode
+          </button>
+
+          <div class="help-text">
+            <h3 class="help-title">How this tracker works</h3>
+            <p>
+              Each card is a <strong>separate donation</strong> with its own donors and progress.
+              We never calculate a global total across missions.
+            </p>
+            <p>
+              Use <strong>manage mode</strong> to edit or delete missions and clean up individual
+              donations.
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Donation modal -->
+      <div id="donationModal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-content">
+          <header class="modal-header">
+            <h2 class="modal-title" id="donationModalTitle">Add donation</h2>
+            <button
+              type="button"
+              class="modal-close"
+              id="closeDonationModalButton"
+              aria-label="Close"
+            >
+              ✕
+            </button>
+          </header>
+          <form id="donationForm" class="modal-body" autocomplete="off">
+            <input type="hidden" id="donationCampaignId" />
+            <div class="field">
+              <label class="field-label" for="donorName">Donor name (who is donating)</label>
+              <input
+                id="donorName"
+                type="text"
+                placeholder="e.g. Alex"
+                required
+              />
+            </div>
+            <div class="field">
+              <label class="field-label" for="donorDetails">
+                Donor details (optional – address / contact)
+              </label>
+              <textarea
+                id="donorDetails"
+                rows="2"
+                placeholder="e.g. Phone number, email, notes"
+              ></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="donorAmount">Donation amount</label>
+              <input
+                id="donorAmount"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="e.g. 250"
+                required
+              />
+            </div>
+            <footer class="modal-footer">
+              <button type="button" class="secondary-btn" id="cancelDonationButton">
+                Cancel
+              </button>
+              <button type="submit" class="primary-btn">
+                Save donation
+              </button>
+            </footer>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
